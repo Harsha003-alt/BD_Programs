@@ -1,29 +1,25 @@
-from flask import Flask, request, jsonify
+from flask import Flask, jsonify, request
 
 app = Flask(__name__)
-
 tasks = []
-next_id = 1
 
-@app.route('/tasks', methods=['POST'])
-def add_task():
-    data = request.get_json()
-    task = {
-        'id': next_id,
-        'title': data.get('title', ''),
-        'status': data.get('status', 'pending')
-    }
-    tasks.append(task)
-    next_id += 1
-    return jsonify(task), 201
 
-@app.route('/tasks', methods=['GET'])
-def view_tasks():
-    status = request.args.get('status')
+@app.route("/tasks", methods=["POST", "GET"])
+def handle_tasks():
+    if request.method == "POST":
+        d = request.get_json(silent=True) or {}
+        task = {
+            "id": len(tasks) + 1,
+            "title": d.get("title", ""),
+            "status": d.get("status", "Pending"),
+        }
+        tasks.append(task)
+        return jsonify(task), 201
+
+    status = request.args.get("status")
     if status:
-        filtered = [t for t in tasks if t['status'] == status]
-        return jsonify(filtered)
+        return jsonify([t for t in tasks if t["status"].lower() == status.lower()])
     return jsonify(tasks)
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app.run(debug=True)
