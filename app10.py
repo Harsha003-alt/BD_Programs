@@ -6,7 +6,6 @@ def n8n_webhook():
     if not data:
         return jsonify({"status": "error", "message": "No data received"}), 400
     print("Received from n8n:", data)
-    # Store or process the data
     return jsonify({"status": "received", "data": data})
 if __name__ == '__main__':
     app.run(debug=True, port=5000)

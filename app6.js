@@ -3,7 +3,6 @@ const app = express();
 
 app.use(express.json());
 
-// Middleware to log request method and URL
 app.use((req, res, next) => {
     console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
     next();
@@ -15,12 +14,10 @@ let products = [
 
 let nextId = 2;
 
-// GET - Get all products
 app.get('/products', (req, res) => {
     res.json(products);
 });
 
-// POST - Add a new product
 app.post('/products', (req, res) => {
     const { name, price } = req.body;
 

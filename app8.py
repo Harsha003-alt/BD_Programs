@@ -2,7 +2,6 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-# Hardcoded credentials
 VALID_USERNAME = "admin"
 VALID_PASSWORD = "password123"
 

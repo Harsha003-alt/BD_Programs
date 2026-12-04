@@ -3,7 +3,6 @@ import requests
 
 app = Flask(__name__)
 
-# Replace with your actual OpenWeatherMap API key
 API_KEY = "YOUR_OPENWEATHERMAP_API_KEY"
 
 
